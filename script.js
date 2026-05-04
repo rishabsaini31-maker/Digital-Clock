@@ -1,25 +1,25 @@
-body {
-  margin: 0;
-  height: 100vh;
-  background: #0f172a;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #00ffcc;
-  font-family: Arial, sans-serif;
+function updateClock() {
+  const now = new Date();
+
+  let hours = now.getHours();
+  let minutes = now.getMinutes();
+  let seconds = now.getSeconds();
+
+  // Add leading zero
+  hours = hours < 10 ? "0" + hours : hours;
+  minutes = minutes < 10 ? "0" + minutes : minutes;
+  seconds = seconds < 10 ? "0" + seconds : seconds;
+
+  const time = `${hours}:${minutes}:${seconds}`;
+
+  const date = now.toDateString();
+
+  document.getElementById("time").innerText = time;
+  document.getElementById("date").innerText = date;
 }
 
-.clock-container {
-  text-align: center;
-}
+// Update every second
+setInterval(updateClock, 1000);
 
-h1 {
-  font-size: 60px;
-  margin: 0;
-}
-
-p {
-  margin-top: 10px;
-  font-size: 20px;
-  color: #ccc;
-}
+// Run immediately
+updateClock();
